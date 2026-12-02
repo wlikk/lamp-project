@@ -1,0 +1,99 @@
+:root {
+    color-scheme: light;
+    --background: #f0f3f7;
+    --surface: #fff;
+    --text: #19263a;
+    --border: #8899ae;
+    --muted: #435471;
+    --accent: #2058a4;
+    --button-text: #fff;
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --background: #121926;
+    --surface: #1d293b;
+    --text: #fafbff;
+    --border: #7285a2;
+    --muted: #c1ccdc;
+    --accent: #aecbff;
+    --button-text: #162944;
+}
+
+:root[data-theme="contrast"] {
+    color-scheme: dark;
+    --background: #000;
+    --surface: #000;
+    --text: #fff;
+    --border: #fff;
+    --muted: #fff;
+    --accent: #ffec54;
+    --button-text: #000;
+}
+
+* { box-sizing: border-box; }
+
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font: 16px/1.5 system-ui, sans-serif;
+}
+
+main { width: min(840px, calc(100% - 32px)); margin: 28px auto; }
+nav, header { margin-bottom: 20px; }
+h1 { margin: 0 0 4px; font-size: clamp(1.9rem, 5vw, 2.6rem); }
+h2 { margin: 0 0 14px; font-size: 1.3rem; }
+p { margin: 0 0 12px; }
+a { color: var(--accent); text-underline-offset: .15em; }
+
+section {
+    margin-bottom: 16px;
+    padding: 18px 22px;
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 12px;
+}
+
+.preferences {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+label { display: grid; gap: 4px; font-weight: 600; }
+input, select, button { font: inherit; }
+
+input, select {
+    width: 100%;
+    min-width: 0;
+    padding: 7px 10px;
+    border: 1px solid var(--border);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--text);
+}
+
+button {
+    margin-top: 12px;
+    padding: 7px 14px;
+    border: 1px solid var(--accent);
+    border-radius: 6px;
+    background: var(--accent);
+    color: var(--button-text);
+    cursor: pointer;
+    font-weight: 650;
+}
+
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; }
+.notice { border-left: 4px solid var(--accent); padding: 4px 12px; }
+.muted { margin: 12px 0 0; color: var(--muted); }
+.documents { list-style: none; margin: 14px 0 0; padding: 0; }
+.documents li {
+    display: flex;
+    justify-content: space-between;
+    gap: 16px;
+    border-top: 1px solid var(--border);
+    padding: 8px 0;
+    overflow-wrap: anywhere;
+}
